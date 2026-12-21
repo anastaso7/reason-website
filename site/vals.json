@@ -338,7 +338,7 @@
    },
    {
     "q": "What happens if my package expires and I still have sessions left?",
-    "a": "If you renew straight away, your remaining sessions carry over to your next renewal. A carry-over can happen once, so sessions left at the end of that next period do not roll over again.",
+    "a": "If you renew straight away with the same package or a larger one, your remaining sessions carry over to your next period.",
     "open": false,
     "icon": "+"
    },
@@ -695,7 +695,7 @@
    },
    {
     "q": "Τι γίνεται αν λήξει το πακέτο μου και έχω ακόμα υπόλοιπο sessions;",
-    "a": "Αν κάνεις άμεση ανανέωση, τα sessions που σου απομένουν μεταφέρονται στην επόμενη ανανέωση. Η μεταφορά γίνεται έως και μία φορά, οπότε τα sessions που θα περισσέψουν στο τέλος εκείνης της περιόδου δεν μεταφέρονται ξανά.",
+    "a": "Αν ανανεώσεις άμεσα με το ίδιο πακέτο ή με μεγαλύτερο, τα sessions που σου απομένουν μεταφέρονται στην επόμενη περίοδο.",
     "open": false,
     "icon": "+"
    },
