@@ -172,9 +172,9 @@ if(!open){q.setAttribute('aria-expanded','true');q.querySelector('span:last-chil
 </body></html>'''
     return head+html_body+js
 
-t_title={'en':'Reason Fitness Concept | 24/7 Open Gym & Strength Training in Petralona, Athens','el':'Reason Fitness Concept | 24/7 Open Gym και Strength & Conditioning στα Πετράλωνα, Αθήνα'}
-t_desc={'en':'24/7 Open Gym and Strength & Conditioning small-group and personal training in Petralona, Athens. Max 3 people in the Open Gym, up to 6 in classes. First group session free. Pandorou 36.',
- 'el':'Open Gym 24/7 και ομαδικά ή personal Strength & Conditioning στα Πετράλωνα, Αθήνα. Το πολύ 3 άτομα στο Open Gym, έως 6 στις ομάδες. Η πρώτη ομαδική δωρεάν. Πανδώρου 36.'}
+t_title={'en':'Reason Fitness Concept | 24/7 Gym in Petralona, Athens','el':'Reason Fitness Concept | Γυμναστήριο 24/7 στα Πετράλωνα, Αθήνα'}
+t_desc={'en':'24/7 gym in Petralona, Athens: Open Gym plus small-group and personal Strength & Conditioning. Max 3 people in the Open Gym, up to 6 in classes. First group session free. Pandorou 36.',
+ 'el':'Γυμναστήριο 24/7 στα Πετράλωνα, Αθήνα: Open Gym και ομαδικό ή personal Strength & Conditioning. Το πολύ 3 άτομα στο Open Gym, έως 6 στις ομάδες. Η πρώτη ομαδική δωρεάν. Πανδώρου 36.'}
 open(OUT+'/index.html','w').write(page('en'))
 open(OUT+'/el/index.html','w').write(page('el'))
 open(OUT+'/404.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Reason Fitness Concept</title><link rel="icon" href="/favicon-32.png"><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F1E6;color:#26262A;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px}h1{font-family:Georgia,serif;font-weight:300;font-size:48px;margin:0 0 12px}a{color:#2B3490;font-weight:600}</style></head><body><div><h1>Find your reason.</h1><p>This page doesn\'t exist. / Η σελίδα δεν υπάρχει.</p><p><a href="/">Reason Fitness Concept</a> &middot; <a href="/el/">Ελληνικά</a></p></div></body></html>')
