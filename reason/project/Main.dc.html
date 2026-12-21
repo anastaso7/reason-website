@@ -192,12 +192,14 @@ a{color:inherit;text-decoration:none}
 .promo-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .promo-list{display:flex;align-items:center;justify-content:center}
 .promo-item{display:inline-flex;align-items:center;gap:8px;padding:0 14px;white-space:nowrap}
+.pt-short{display:none}
+.promo-until{font-size:12px;font-weight:600;white-space:nowrap;padding-left:14px;border-left:1px solid #C4B99E;line-height:18px}
 .promo-item+.promo-item{border-left:1px solid #C4B99E}
 .promo-text{font-weight:500;color:#26262A}
 .promo-cta{color:#2B3490;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .promo-cta::after{content:" \2192"}
 .promo-cta:focus-visible{outline:2px solid #2B3490;outline-offset:3px}
-@media(max-width:760px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0;gap:10px;font-size:12.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}.promo-text{white-space:normal}}
+@media(max-width:760px){.pt-full{display:none}.pt-short{display:inline}.promo-label{display:none}.promo-until{padding-left:8px;font-size:12px}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 8px 0 0;font-size:12px}.promo-cta{margin-left:8px;font-size:12px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}.promo-text{white-space:normal}}
 .topnav{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,38,42,.08)}
 .topnav-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tn-desk{display:flex}.tn-mob{display:none}
@@ -240,12 +242,13 @@ a{color:inherit;text-decoration:none}
 <span class="promo-label">{{promoLabel}}</span>
 <div class="promo-list">
 <sc-for list="{{promos}}" as="p" hint-placeholder-count="2">
-<div class="promo-item" data-promo="{{p.id}}" data-end="{{p.end}}">
-<span class="promo-text">{{p.text}}</span>
-<a class="promo-cta" href="{{p.href}}">{{p.cta}}</a>
+<div class="promo-item" data-end="{{p.end}}">
+<span class="promo-text"><span class="pt-full">{{p.text}}</span><span class="pt-short">{{p.short}}</span></span>
 </div>
 </sc-for>
 </div>
+<span class="promo-until">{{promoUntil}}</span>
+<a class="promo-cta" data-promo="contact" href="{{promoHref}}">{{promoCta}}</a>
 </div>
 </div>
 </sc-if>
@@ -957,18 +960,21 @@ class Component extends DCLogic {
     // Promos: the site shows only those active today (start/end are YYYY-MM-DD, empty = no limit). Edit this list to add or end an offer.
     const PROMOS = [
       { id: 'ny-3m-offpeak', book: true, href: '', start: '', end: '2027-01-10',
-        text: { en: 'Off-peak 3 months (24 sessions) €120 · until 10/1', el: 'Off-peak 3 μήνες (24 sessions) €120 · έως 10/1' },
-        cta: { en: 'Book', el: 'Κράτηση' } },
+        text: { en: 'Off-peak 3 months (24 sessions) €120', el: 'Off-peak 3 μήνες (24 sessions) €120' },
+        short: { en: 'Off-peak 3 months €120', el: 'Off-peak 3 μήνες €120' } },
       { id: 'ny-annual', book: true, href: '', start: '', end: '2027-01-10',
-        text: { en: 'Annual Open Gym €500 · until 10/1', el: 'Ετήσιο Open Gym €500 · έως 10/1' },
-        cta: { en: 'Book', el: 'Κράτηση' } }
+        text: { en: 'Annual Open Gym €500', el: 'Ετήσιο Open Gym €500' } }
     ];
     const today = new Date();
     const activePromos = PROMOS.filter((p) => (!p.start || today >= new Date(p.start + 'T00:00:00')) && (!p.end || today <= new Date(p.end + 'T23:59:59')));
     const promos = activePromos.map((p) => ({
-      id: p.id, end: p.end, text: p.text[lang], cta: p.cta[lang],
-      href: p.book ? t.wa : p.href
+      id: p.id, end: p.end, text: p.text[lang], short: (p.short || p.text)[lang]
     }));
+    // One shared "until" date (the latest end among active offers) and one contact button for the whole bar.
+    const ends = activePromos.map((p) => p.end).filter(Boolean).sort();
+    const lastEnd = ends.length ? ends[ends.length - 1] : '';
+    const MONTHS = { en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], el: ['Ιαν','Φεβ','Μαρ','Απρ','Μαΐ','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'] };
+    const promoUntil = lastEnd ? (lang === 'el' ? 'έως ' : 'until ') + parseInt(lastEnd.slice(8, 10), 10) + ' ' + MONTHS[lang][parseInt(lastEnd.slice(5, 7), 10) - 1] : '';
 
     const monthly = [
       { name: L.sessions(4), price: '€50', per: L.perSession('€12.50') },
@@ -1030,7 +1036,7 @@ class Component extends DCLogic {
       tabOpenStyle: tab === 'open' ? on : off,
       tabGroupsStyle: tab === 'groups' ? on : off,
       tabPersonalStyle: tab === 'personal' ? on : off,
-      hasPromo: promos.length > 0, promos, promoLabel: lang === 'el' ? 'Νέα & προσφορές' : 'News & offers',
+      hasPromo: promos.length > 0, promos, promoUntil, promoHref: t.wa, promoCta: lang === 'el' ? 'Επικοινωνία' : 'Contact us', promoLabel: lang === 'el' ? 'Νέα & προσφορές' : 'News & offers',
       monthly, offpeak, commit, packs, days, faqs
     };
   }

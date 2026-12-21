@@ -146,18 +146,19 @@
    {
     "id": "ny-3m-offpeak",
     "end": "2027-01-10",
-    "text": "Off-peak 3 months (24 sessions) €120 · until 10/1",
-    "cta": "Book",
-    "href": "https://ig.me/m/reason.concept"
+    "text": "Off-peak 3 months (24 sessions) €120",
+    "short": "Off-peak 3 months €120"
    },
    {
     "id": "ny-annual",
     "end": "2027-01-10",
-    "text": "Annual Open Gym €500 · until 10/1",
-    "cta": "Book",
-    "href": "https://ig.me/m/reason.concept"
+    "text": "Annual Open Gym €500",
+    "short": "Annual Open Gym €500"
    }
   ],
+  "promoUntil": "until 10 Jan",
+  "promoHref": "https://ig.me/m/reason.concept",
+  "promoCta": "Contact us",
   "promoLabel": "News & offers",
   "monthly": [
    {
@@ -498,18 +499,19 @@
    {
     "id": "ny-3m-offpeak",
     "end": "2027-01-10",
-    "text": "Off-peak 3 μήνες (24 sessions) €120 · έως 10/1",
-    "cta": "Κράτηση",
-    "href": "https://ig.me/m/reason.concept"
+    "text": "Off-peak 3 μήνες (24 sessions) €120",
+    "short": "Off-peak 3 μήνες €120"
    },
    {
     "id": "ny-annual",
     "end": "2027-01-10",
-    "text": "Ετήσιο Open Gym €500 · έως 10/1",
-    "cta": "Κράτηση",
-    "href": "https://ig.me/m/reason.concept"
+    "text": "Ετήσιο Open Gym €500",
+    "short": "Ετήσιο Open Gym €500"
    }
   ],
+  "promoUntil": "έως 10 Ιαν",
+  "promoHref": "https://ig.me/m/reason.concept",
+  "promoCta": "Επικοινωνία",
   "promoLabel": "Νέα & προσφορές",
   "monthly": [
    {
