@@ -200,11 +200,9 @@ a{color:inherit;text-decoration:none}
 .promo-cta::after{content:" \2192"}
 .promo-cta:focus-visible{outline:2px solid #2B3490;outline-offset:3px}
 @media(max-width:960px){.pt-full{display:none}.pt-short{display:inline}}
-@media(max-width:900px){.promo-label{display:none}}
-@media(max-width:700px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0}}
-@media(max-width:380px){.promo-item,.promo-cta,.promo-until{font-size:10.5px!important}.promo-in{padding:0 6px!important}.promo-until{padding-left:4px!important}.promo-cta{margin-left:4px!important}}
-@media(min-width:381px) and (max-width:430px){.promo-item,.promo-cta,.promo-until{font-size:11.5px!important}.promo-in{padding:0 8px!important}}
-@media(max-width:700px){.promo-label{display:none}.promo-until{padding-left:8px;font-size:12px}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0;font-size:12.5px}.promo-cta{margin-left:6px;font-size:11.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}}
+@media(min-width:701px) and (max-width:900px){.promo-label{display:none}}
+@media(max-width:700px){.promo-in{flex-wrap:wrap;justify-content:center;align-content:center;gap:0 8px;padding:6px 14px;min-height:0}.promo-label{display:inline;order:1;font-size:10.5px}.promo-until{order:2;border-left:0;padding-left:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;line-height:inherit}.promo-until::before{content:"\00b7";margin-right:8px;font-weight:700}.promo-list{order:3;flex:0 0 100%;flex-direction:column;align-items:center;margin-top:2px}.promo-item{padding:1px 0;font-size:12.5px;white-space:normal;text-align:center}.promo-item+.promo-item{border-left:0}}
+@media(max-width:350px){.promo-item{font-size:11.5px}}
 .logo-wrap{position:relative;display:block}
 .xhat{position:absolute;left:3.5%;bottom:43%;width:23%;aspect-ratio:64/48;transform:translateX(-58%) rotate(-11deg) scaleX(-1);transform-origin:60% 100%;pointer-events:none;filter:drop-shadow(0 1.5px 1.5px rgba(60,20,20,.25))}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
@@ -981,7 +979,7 @@ class Component extends DCLogic {
     const PROMOS = [
       { id: 'ny-3m-offpeak', book: true, href: '', start: '', end: '2027-01-10',
         text: { en: 'Off-peak (23:00–07:00 & 13:00–16:00) 3 months, 24 sessions €120', el: 'Off-peak (23:00–07:00 & 13:00–16:00) 3 μήνες, 24 sessions €120' },
-        short: { en: '3 mo. off-peak 23:00–07:00 & 13:00–16:00 €120', el: '3 μήνες off-peak 23:00–07:00 & 13:00–16:00 €120' } },
+        short: { en: '3 months off-peak 23:00–07:00 & 13:00–16:00 €120', el: '3 μήνες off-peak 23:00–07:00 & 13:00–16:00 €120' } },
       { id: 'ny-annual', book: true, href: '', start: '', end: '2027-01-10',
         text: { en: 'Annual 24/7 Open Gym €500', el: 'Ετήσιο 24/7 Open Gym €500' } }
     ];

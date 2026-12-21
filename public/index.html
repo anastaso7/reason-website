@@ -46,11 +46,9 @@ a{color:inherit;text-decoration:none}
 .promo-cta::after{content:" \2192"}
 .promo-cta:focus-visible{outline:2px solid #2B3490;outline-offset:3px}
 @media(max-width:960px){.pt-full{display:none}.pt-short{display:inline}}
-@media(max-width:900px){.promo-label{display:none}}
-@media(max-width:700px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0}}
-@media(max-width:380px){.promo-item,.promo-cta,.promo-until{font-size:10.5px!important}.promo-in{padding:0 6px!important}.promo-until{padding-left:4px!important}.promo-cta{margin-left:4px!important}}
-@media(min-width:381px) and (max-width:430px){.promo-item,.promo-cta,.promo-until{font-size:11.5px!important}.promo-in{padding:0 8px!important}}
-@media(max-width:700px){.promo-label{display:none}.promo-until{padding-left:8px;font-size:12px}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0;font-size:12.5px}.promo-cta{margin-left:6px;font-size:11.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}}
+@media(min-width:701px) and (max-width:900px){.promo-label{display:none}}
+@media(max-width:700px){.promo-in{flex-wrap:wrap;justify-content:center;align-content:center;gap:0 8px;padding:6px 14px;min-height:0}.promo-label{display:inline;order:1;font-size:10.5px}.promo-until{order:2;border-left:0;padding-left:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;line-height:inherit}.promo-until::before{content:"\00b7";margin-right:8px;font-weight:700}.promo-list{order:3;flex:0 0 100%;flex-direction:column;align-items:center;margin-top:2px}.promo-item{padding:1px 0;font-size:12.5px;white-space:normal;text-align:center}.promo-item+.promo-item{border-left:0}}
+@media(max-width:350px){.promo-item{font-size:11.5px}}
 .logo-wrap{position:relative;display:block}
 .xhat{position:absolute;left:3.5%;bottom:43%;width:23%;aspect-ratio:64/48;transform:translateX(-58%) rotate(-11deg) scaleX(-1);transform-origin:60% 100%;pointer-events:none;filter:drop-shadow(0 1.5px 1.5px rgba(60,20,20,.25))}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
@@ -114,7 +112,7 @@ html{scroll-behavior:smooth}
 <div class="promo-list">
 
 <div class="promo-item" data-end="2027-01-10">
-<span class="promo-text"><span class="pt-full">Off-peak (23:00–07:00 &amp; 13:00–16:00) 3 months, 24 sessions €120</span><span class="pt-short">3 mo. off-peak 23:00–07:00 &amp; 13:00–16:00 €120</span></span>
+<span class="promo-text"><span class="pt-full">Off-peak (23:00–07:00 &amp; 13:00–16:00) 3 months, 24 sessions €120</span><span class="pt-short">3 months off-peak 23:00–07:00 &amp; 13:00–16:00 €120</span></span>
 </div>
 
 <div class="promo-item" data-end="2027-01-10">
@@ -838,11 +836,7 @@ if(ev)window.dataLayer.push({event:ev,link_url:h,page_language:document.document
 if(new Date()>new Date('2027-01-10T23:59:59')){[].slice.call(document.querySelectorAll('[data-xmas]')).forEach(function(e){e.parentNode.removeChild(e);});}
 var pb=document.getElementById('promobar');if(pb){var its=[].slice.call(pb.querySelectorAll('.promo-item'));
 its.forEach(function(i){var e=i.getAttribute('data-end');if(e&&new Date()>new Date(e+'T23:59:59'))i.parentNode.removeChild(i);});
-its=[].slice.call(pb.querySelectorAll('.promo-item'));
-if(!its.length){pb.parentNode.removeChild(pb);}else{var k=0,mq=window.matchMedia('(max-width:700px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var show=function(){its.forEach(function(i,n){i.style.display=mq.matches?(n===k?'inline-flex':'none'):'';});};show();
-if(its.length>1&&!rm){setInterval(function(){if(mq.matches){k=(k+1)%its.length;show();}},6000);}
-window.addEventListener('resize',show);}}
+if(!pb.querySelectorAll('.promo-item').length){pb.parentNode.removeChild(pb);}}
 document.querySelectorAll('.tn-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
