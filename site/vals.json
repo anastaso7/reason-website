@@ -339,6 +339,12 @@
     "icon": "+"
    },
    {
+    "q": "What happens if my package expires and I still have sessions left?",
+    "a": "If you renew straight away, your remaining sessions carry over to your next renewal. A carry-over can happen once, so sessions left at the end of that next period do not roll over again.",
+    "open": false,
+    "icon": "+"
+   },
+   {
     "q": "How long is a session?",
     "a": "Group sessions last about an hour. Open gym sessions are 60 minutes, with a little extra time before and after to get ready.",
     "open": false,
@@ -688,6 +694,12 @@
    {
     "q": "Πώς πληρώνω;",
     "a": "Στο γυμναστήριο ή online, με link πληρωμής που σου στέλνουμε. Θα βρεις το link και στο bio μας στο Instagram.",
+    "open": false,
+    "icon": "+"
+   },
+   {
+    "q": "Τι γίνεται αν λήξει το πακέτο μου και έχω ακόμα υπόλοιπο sessions;",
+    "a": "Αν κάνεις άμεση ανανέωση, τα sessions που σου απομένουν μεταφέρονται στην επόμενη ανανέωση. Η μεταφορά γίνεται έως και μία φορά, οπότε τα sessions που θα περισσέψουν στο τέλος εκείνης της περιόδου δεν μεταφέρονται ξανά.",
     "open": false,
     "icon": "+"
    },
