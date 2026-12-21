@@ -45,11 +45,12 @@ a{color:inherit;text-decoration:none}
 .promo-cta{white-space:nowrap;color:#2B3490;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .promo-cta::after{content:" \2192"}
 .promo-cta:focus-visible{outline:2px solid #2B3490;outline-offset:3px}
-@media(max-width:1100px){.pt-full{display:none}.pt-short{display:inline}}
-@media(max-width:900px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0}}
-@media(max-width:380px){.promo-item,.promo-cta,.promo-until{font-size:9.2px!important}.promo-in{padding:0 6px!important}.promo-until{padding-left:4px!important}.promo-cta{margin-left:4px!important}}
-@media(min-width:381px) and (max-width:430px){.promo-item,.promo-cta,.promo-until{font-size:10.5px!important}.promo-in{padding:0 8px!important}}
-@media(max-width:760px){.promo-label{display:none}.promo-until{padding-left:6px;font-size:11.5px}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0;font-size:11.5px}.promo-cta{margin-left:6px;font-size:11.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}}
+@media(max-width:960px){.pt-full{display:none}.pt-short{display:inline}}
+@media(max-width:900px){.promo-label{display:none}}
+@media(max-width:700px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0}}
+@media(max-width:380px){.promo-item,.promo-cta,.promo-until{font-size:10.5px!important}.promo-in{padding:0 6px!important}.promo-until{padding-left:4px!important}.promo-cta{margin-left:4px!important}}
+@media(min-width:381px) and (max-width:430px){.promo-item,.promo-cta,.promo-until{font-size:11.5px!important}.promo-in{padding:0 8px!important}}
+@media(max-width:700px){.promo-label{display:none}.promo-until{padding-left:8px;font-size:12px}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0 6px 0 0;font-size:12.5px}.promo-cta{margin-left:6px;font-size:11.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}}
 .topnav{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,38,42,.08)}
 .topnav-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tn-desk{display:flex}.tn-mob{display:none}
@@ -113,7 +114,6 @@ html{scroll-behavior:smooth}
 
 </div>
 <span class="promo-until">until 10 Jan</span>
-<a class="promo-cta" data-promo="contact" href="https://ig.me/m/reason.concept">Contact us</a>
 </div>
 </div>
 
@@ -824,7 +824,7 @@ if(ev)window.dataLayer.push({event:ev,link_url:h,page_language:document.document
 var pb=document.getElementById('promobar');if(pb){var its=[].slice.call(pb.querySelectorAll('.promo-item'));
 its.forEach(function(i){var e=i.getAttribute('data-end');if(e&&new Date()>new Date(e+'T23:59:59'))i.parentNode.removeChild(i);});
 its=[].slice.call(pb.querySelectorAll('.promo-item'));
-if(!its.length){pb.parentNode.removeChild(pb);}else{var k=0,mq=window.matchMedia('(max-width:900px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!its.length){pb.parentNode.removeChild(pb);}else{var k=0,mq=window.matchMedia('(max-width:700px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var show=function(){its.forEach(function(i,n){i.style.display=mq.matches?(n===k?'inline-flex':'none'):'';});};show();
 if(its.length>1&&!rm){setInterval(function(){if(mq.matches){k=(k+1)%its.length;show();}},6000);}
 window.addEventListener('resize',show);}}

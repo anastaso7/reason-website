@@ -159,7 +159,7 @@ html{{scroll-behavior:smooth}}
 var pb=document.getElementById('promobar');if(pb){var its=[].slice.call(pb.querySelectorAll('.promo-item'));
 its.forEach(function(i){var e=i.getAttribute('data-end');if(e&&new Date()>new Date(e+'T23:59:59'))i.parentNode.removeChild(i);});
 its=[].slice.call(pb.querySelectorAll('.promo-item'));
-if(!its.length){pb.parentNode.removeChild(pb);}else{var k=0,mq=window.matchMedia('(max-width:900px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!its.length){pb.parentNode.removeChild(pb);}else{var k=0,mq=window.matchMedia('(max-width:700px)'),rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var show=function(){its.forEach(function(i,n){i.style.display=mq.matches?(n===k?'inline-flex':'none'):'';});};show();
 if(its.length>1&&!rm){setInterval(function(){if(mq.matches){k=(k+1)%its.length;show();}},6000);}
 window.addEventListener('resize',show);}}
