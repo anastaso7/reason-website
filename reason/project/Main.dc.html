@@ -197,7 +197,7 @@ a{color:inherit;text-decoration:none}
 .promo-cta{color:#2B3490;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .promo-cta::after{content:" \2192"}
 .promo-cta:focus-visible{outline:2px solid #2B3490;outline-offset:3px}
-@media(max-width:760px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0}.promo-in{gap:0;min-height:34px}.promo-text{white-space:normal}}
+@media(max-width:760px){.promo-label{display:none}.promo-item+.promo-item{display:none;border-left:0}.promo-item{padding:0;gap:10px;font-size:12.5px}.promo-cta::after{content:none}.promo-in{gap:0;min-height:34px;padding:0 12px}.promo-text{white-space:normal}}
 .topnav{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,38,42,.08)}
 .topnav-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tn-desk{display:flex}.tn-mob{display:none}
@@ -956,11 +956,11 @@ class Component extends DCLogic {
 
     // Promos: the site shows only those active today (start/end are YYYY-MM-DD, empty = no limit). Edit this list to add or end an offer.
     const PROMOS = [
-      { id: 'new-16', book: false, href: '#pricing', start: '2026-12-21', end: '2027-01-31',
-        text: { en: '16 sessions a month for €110', el: '16 προπονήσεις τον μήνα για €110' },
-        cta: { en: 'Pricing', el: 'Τιμές' } },
-      { id: 'free-group', book: true, href: '', start: '', end: '',
-        text: { en: 'Your first group session is free', el: 'Η πρώτη ομαδική είναι δωρεάν' },
+      { id: 'ny-3m-offpeak', book: true, href: '', start: '', end: '2027-01-10',
+        text: { en: 'Off-peak 3 months (24 sessions) €120 · until 10/1', el: 'Off-peak 3 μήνες (24 sessions) €120 · έως 10/1' },
+        cta: { en: 'Book', el: 'Κράτηση' } },
+      { id: 'ny-annual', book: true, href: '', start: '', end: '2027-01-10',
+        text: { en: 'Annual Open Gym €500 · until 10/1', el: 'Ετήσιο Open Gym €500 · έως 10/1' },
         cta: { en: 'Book', el: 'Κράτηση' } }
     ];
     const today = new Date();

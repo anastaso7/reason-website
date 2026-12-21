@@ -144,16 +144,16 @@
   "hasPromo": true,
   "promos": [
    {
-    "id": "new-16",
-    "end": "2027-01-31",
-    "text": "16 sessions a month for €110",
-    "cta": "Pricing",
-    "href": "#pricing"
+    "id": "ny-3m-offpeak",
+    "end": "2027-01-10",
+    "text": "Off-peak 3 months (24 sessions) €120 · until 10/1",
+    "cta": "Book",
+    "href": "https://ig.me/m/reason.concept"
    },
    {
-    "id": "free-group",
-    "end": "",
-    "text": "Your first group session is free",
+    "id": "ny-annual",
+    "end": "2027-01-10",
+    "text": "Annual Open Gym €500 · until 10/1",
     "cta": "Book",
     "href": "https://ig.me/m/reason.concept"
    }
@@ -496,16 +496,16 @@
   "hasPromo": true,
   "promos": [
    {
-    "id": "new-16",
-    "end": "2027-01-31",
-    "text": "16 προπονήσεις τον μήνα για €110",
-    "cta": "Τιμές",
-    "href": "#pricing"
+    "id": "ny-3m-offpeak",
+    "end": "2027-01-10",
+    "text": "Off-peak 3 μήνες (24 sessions) €120 · έως 10/1",
+    "cta": "Κράτηση",
+    "href": "https://ig.me/m/reason.concept"
    },
    {
-    "id": "free-group",
-    "end": "",
-    "text": "Η πρώτη ομαδική είναι δωρεάν",
+    "id": "ny-annual",
+    "end": "2027-01-10",
+    "text": "Ετήσιο Open Gym €500 · έως 10/1",
     "cta": "Κράτηση",
     "href": "https://ig.me/m/reason.concept"
    }
