@@ -146,22 +146,19 @@
    {
     "id": "new-16",
     "end": "2027-01-31",
-    "tag": "New",
     "text": "16 sessions a month for €110",
     "cta": "Pricing",
-    "href": "#pricing",
-    "style": ""
+    "href": "#pricing"
    },
    {
     "id": "free-group",
     "end": "",
-    "tag": "Offer",
     "text": "Your first group session is free",
     "cta": "Book",
-    "href": "https://ig.me/m/reason.concept",
-    "style": "display:none"
+    "href": "https://ig.me/m/reason.concept"
    }
   ],
+  "promoLabel": "News & offers",
   "monthly": [
    {
     "name": "4 sessions",
@@ -501,22 +498,19 @@
    {
     "id": "new-16",
     "end": "2027-01-31",
-    "tag": "Νέο",
     "text": "16 προπονήσεις τον μήνα για €110",
     "cta": "Τιμές",
-    "href": "#pricing",
-    "style": ""
+    "href": "#pricing"
    },
    {
     "id": "free-group",
     "end": "",
-    "tag": "Προσφορά",
     "text": "Η πρώτη ομαδική είναι δωρεάν",
     "cta": "Κράτηση",
-    "href": "https://ig.me/m/reason.concept",
-    "style": "display:none"
+    "href": "https://ig.me/m/reason.concept"
    }
   ],
+  "promoLabel": "Νέα & προσφορές",
   "monthly": [
    {
     "name": "4 προπονήσεις",
