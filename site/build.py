@@ -156,6 +156,7 @@ html{{scroll-behavior:smooth}}
 <body>
 '''
     js=consent.body(lang)+'''<script>
+if(new Date()>new Date('2027-01-10T23:59:59')){[].slice.call(document.querySelectorAll('[data-xmas]')).forEach(function(e){e.parentNode.removeChild(e);});}
 var pb=document.getElementById('promobar');if(pb){var its=[].slice.call(pb.querySelectorAll('.promo-item'));
 its.forEach(function(i){var e=i.getAttribute('data-end');if(e&&new Date()>new Date(e+'T23:59:59'))i.parentNode.removeChild(i);});
 its=[].slice.call(pb.querySelectorAll('.promo-item'));
