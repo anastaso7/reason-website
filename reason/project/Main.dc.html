@@ -187,6 +187,12 @@
 <style>
 body{margin:0;background:#F6F0E4;font-family:'Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
+.promobar{background:#2B3490;color:#FFFFFF;font-size:14px;line-height:1.35}
+.promo-item{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 10px;min-height:44px;padding:4px 16px;text-align:center}
+.promo-tag{background:#FFFFFF;color:#2B3490;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px}
+.promo-text{font-weight:500}
+.promo-cta{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.promo-cta:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
 .topnav{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,38,42,.08)}
 .topnav-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tn-desk{display:flex}.tn-mob{display:none}
@@ -222,6 +228,18 @@ a{color:inherit;text-decoration:none}
 
 <div lang="{{htmlLang}}" style="width:100%;background:#F6F0E4;color:#26262A;font-family:'Inter',system-ui,sans-serif;overflow-x:clip">
 
+<!-- PROMO BAR -->
+<sc-if value="{{hasPromo}}" hint-placeholder-val="{{ true }}">
+<div class="promobar" id="promobar">
+<sc-for list="{{promos}}" as="p" hint-placeholder-count="2">
+<div class="promo-item" data-promo="{{p.id}}" data-end="{{p.end}}" style="{{p.style}}">
+<span class="promo-tag">{{p.tag}}</span>
+<span class="promo-text">{{p.text}}</span>
+<a class="promo-cta" href="{{p.href}}">{{p.cta}}</a>
+</div>
+</sc-for>
+</div>
+</sc-if>
 <!-- NAV -->
 <div class="topnav">
 <div class="topnav-in">
@@ -927,6 +945,24 @@ class Component extends DCLogic {
       perStyle: p.hl ? 'color:#FFFFFF;' : 'color:#5E5A52;'
     });
 
+    // Promos: the site shows only those active today (start/end are YYYY-MM-DD, empty = no limit). Edit this list to add or end an offer.
+    const PROMOS = [
+      { id: 'new-16', book: false, href: '#pricing', start: '2026-12-21', end: '2027-01-31',
+        tag: { en: 'New', el: 'Νέο' },
+        text: { en: '16 sessions a month for €110', el: '16 προπονήσεις τον μήνα για €110' },
+        cta: { en: 'Pricing', el: 'Τιμές' } },
+      { id: 'free-group', book: true, href: '', start: '', end: '',
+        tag: { en: 'Offer', el: 'Προσφορά' },
+        text: { en: 'Your first group session is free', el: 'Η πρώτη ομαδική είναι δωρεάν' },
+        cta: { en: 'Book', el: 'Κράτηση' } }
+    ];
+    const today = new Date();
+    const activePromos = PROMOS.filter((p) => (!p.start || today >= new Date(p.start + 'T00:00:00')) && (!p.end || today <= new Date(p.end + 'T23:59:59')));
+    const promos = activePromos.map((p, i) => ({
+      id: p.id, end: p.end, tag: p.tag[lang], text: p.text[lang], cta: p.cta[lang],
+      href: p.book ? t.wa : p.href, style: i === 0 ? '' : 'display:none'
+    }));
+
     const monthly = [
       { name: L.sessions(4), price: '€50', per: L.perSession('€12.50') },
       { name: L.sessions(8), price: '€70', per: L.perSession('€8.75') },
@@ -987,6 +1023,7 @@ class Component extends DCLogic {
       tabOpenStyle: tab === 'open' ? on : off,
       tabGroupsStyle: tab === 'groups' ? on : off,
       tabPersonalStyle: tab === 'personal' ? on : off,
+      hasPromo: promos.length > 0, promos,
       monthly, offpeak, commit, packs, days, faqs
     };
   }

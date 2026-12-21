@@ -42,7 +42,7 @@ document.getElementById('cc-acc').onclick=function(){set('granted');el.hidden=tr
 document.getElementById('cc-dec').onclick=function(){set('denied');el.hidden=true;deny();};
 var pl=document.querySelector('a[href$="privacy/"]');
 if(pl&&pl.parentNode){var s=document.createElement('a');s.href='#';s.textContent='Ρυθμίσεις cookies';s.style.cssText='border-bottom:1px solid #5E5A52';s.onclick=function(e){e.preventDefault();el.hidden=false;};pl.parentNode.appendChild(document.createTextNode(' \u00b7 '));pl.parentNode.appendChild(s);}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',ev=null;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',ev=null;var pr=a.closest('[data-promo]');if(pr){window.dataLayer.push({event:'promo_click',promo_id:pr.getAttribute('data-promo'),link_url:h,page_language:document.documentElement.lang});}
 if(h.indexOf('ig.me/')>-1)ev='book_click';else if(h.indexOf('instagram.com')>-1)ev='instagram_click';else if(h.indexOf('tel:')===0)ev='phone_click';else if(h.indexOf('mailto:')===0)ev='email_click';
 else if(h.indexOf('fitbook')>-1)ev='member_login_click';else if(h.indexOf('share.google')>-1||h.indexOf('maps')>-1)ev='maps_click';else if(h.indexOf('getyourguide')>-1||h.indexOf('airbnb')>-1)ev='listing_click';
 if(ev)window.dataLayer.push({event:ev,link_url:h,page_language:document.documentElement.lang});});

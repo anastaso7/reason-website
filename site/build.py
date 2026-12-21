@@ -156,6 +156,11 @@ html{{scroll-behavior:smooth}}
 <body>
 '''
     js=consent.body(lang)+'''<script>
+var pb=document.getElementById('promobar');if(pb){var its=[].slice.call(pb.querySelectorAll('.promo-item'));
+its.forEach(function(i){var e=i.getAttribute('data-end');if(e&&new Date()>new Date(e+'T23:59:59'))i.parentNode.removeChild(i);});
+its=[].slice.call(pb.querySelectorAll('.promo-item'));
+if(!its.length){pb.parentNode.removeChild(pb);}else{its.forEach(function(i,n){i.style.display=n===0?'':'none';});
+if(its.length>1&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var k=0;setInterval(function(){its[k].style.display='none';k=(k+1)%its.length;its[k].style.display='';},6000);}}}
 document.querySelectorAll('.tn-panel a').forEach(function(a){a.addEventListener('click',function(){var d=a.closest('details');if(d)d.removeAttribute('open');});});
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
